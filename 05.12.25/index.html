@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adding Names & Marks</title>
+</head>
+<body>
+
+<table id="table">
+    <tr> <td>Name</td> <td>Marks</td> </tr>
+</table>
+
+<button id="btn">Add New Student</button>
+
+<style>
+td {
+    padding-right: 20px;
+    border: black solid 1px;
+}
+#btn {
+    margin-top: 20px;
+}
+</style>
+
+<script>
+    let names = ["Rajesh", "Dhanush", "Raji", "Mahesh"];
+    let marks = [80, 91, 78, 77];
+
+    let i = 0;  
+
+    document.getElementById("btn").addEventListener("click", function () {
+
+        if (i < names.length) {
+            let table = document.getElementById("table");
+
+            let row = document.createElement("tr");
+            let nameTd = document.createElement("td");
+            let markTd = document.createElement("td");
+
+            nameTd.textContent = names[i];
+            markTd.textContent = marks[i];
+
+            row.appendChild(nameTd);
+            row.appendChild(markTd);
+            table.appendChild(row);
+
+            i++;   
+        } else {
+            alert("There is no data");
+        }
+    });
+</script>
+
+</body>
+</html>
